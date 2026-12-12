@@ -1,0 +1,352 @@
+<div id="jarvis-overlay">
+  <div class="scanlines"></div>
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <div class="hud-header">
+    <span class="dot"></span> SYSTEM ACTIVE
+  </div>
+
+  <div class="ai-title">DJ AI</div>
+  <div class="user-name">FOR: DATTA</div>
+
+  <div class="core">
+    <svg class="hex-ring" viewBox="0 0 200 200">
+      <polygon points="100,10 173,55 173,145 100,190 27,145 27,55" />
+    </svg>
+    <svg class="hex-ring ring-b" viewBox="0 0 200 200">
+      <polygon points="100,30 155,65 155,135 100,170 45,135 45,65" />
+    </svg>
+    <div class="center-glow"></div>
+  </div>
+
+  <div class="waveform" id="waveform">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="status-text" id="statusText">&gt; LISTENING_</div>
+  <div class="sub-text">VOICE INPUT ANALYZING...</div>
+
+  <div class="credit">CREATED BY DATTA JOLDAPKE</div>
+</div>
+
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    font-family: 'Consolas', 'Courier New', monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #jarvis-overlay {
+    position: relative;
+    width: 300px;
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, rgba(0,10,5,0.92) 0%, rgba(0,5,3,0.85) 100%);
+    border: 1px solid #00ff41;
+    box-shadow: 0 0 25px rgba(0,255,65,0.35), inset 0 0 30px rgba(0,255,65,0.05);
+    overflow: hidden;
+  }
+
+  .scanlines {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0,255,65,0.05) 0px,
+      rgba(0,255,65,0.05) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    animation: scan 6s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes scan {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(20px); }
+  }
+
+  .corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #00ff41;
+  }
+  .tl { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+  .tr { top: 6px; right: 6px; border-left: none; border-bottom: none; }
+  .bl { bottom: 6px; left: 6px; border-right: none; border-top: none; }
+  .br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+
+  .hud-header {
+    position: absolute;
+    top: 12px;
+    font-size: 10px;
+    color: #00ff41;
+    letter-spacing: 2px;
+    opacity: 0.85;
+  }
+
+  .dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00ff41;
+    box-shadow: 0 0 8px 2px #00ff41;
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .ai-title {
+    margin-top: 26px;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    color: #00ff41;
+    text-shadow: 0 0 12px rgba(0,255,65,0.9), 0 0 24px rgba(0,255,65,0.5);
+  }
+
+  .user-name {
+    margin-top: 4px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #00cc33;
+    opacity: 0.8;
+  }
+
+  .core {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  .hex-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #00ff41;
+    stroke-width: 1.5;
+    opacity: 0.8;
+    animation: rotate 8s linear infinite;
+  }
+
+  .ring-b {
+    stroke: #00cc33;
+    opacity: 0.5;
+    animation: rotate-rev 6s linear infinite;
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes rotate-rev {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+
+  .center-glow {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #00ff41;
+    box-shadow: 0 0 25px 8px rgba(0,255,65,0.9);
+    animation: pulse-glow 1.1s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse-glow {
+    from { transform: scale(0.85); box-shadow: 0 0 15px 5px rgba(0,255,65,0.6); }
+    to { transform: scale(1.1); box-shadow: 0 0 30px 10px rgba(0,255,65,1); }
+  }
+
+  .waveform {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 24px;
+    margin-top: 10px;
+  }
+
+  .waveform span {
+    width: 3px;
+    background: #00ff41;
+    box-shadow: 0 0 6px #00ff41;
+    animation: wave 1s ease-in-out infinite;
+  }
+
+  .waveform span:nth-child(1) { animation-delay: 0s; height: 8px; }
+  .waveform span:nth-child(2) { animation-delay: 0.1s; height: 16px; }
+  .waveform span:nth-child(3) { animation-delay: 0.2s; height: 24px; }
+  .waveform span:nth-child(4) { animation-delay: 0.3s; height: 12px; }
+  .waveform span:nth-child(5) { animation-delay: 0.4s; height: 20px; }
+  .waveform span:nth-child(6) { animation-delay: 0.5s; height: 10px; }
+  .waveform span:nth-child(7) { animation-delay: 0.6s; height: 18px; }
+
+  @keyframes wave {
+    0%, 100% { transform: scaleY(0.4); }
+    50% { transform: scaleY(1); }
+  }
+
+  .status-text {
+    margin-top: 12px;
+    color: #00ff41;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(0,255,65,0.8);
+  }
+
+  .sub-text {
+    margin-top: 4px;
+    color: #00aa2e;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    opacity: 0.8;
+  }
+
+  .credit {
+    position: absolute;
+    bottom: 10px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: #00aa2e;
+    opacity: 0.65;
+  }
+
+  /* DJ AI futuristic visual enhancement — original layout and content preserved */
+  html, body {
+    background:
+      radial-gradient(ellipse at 50% 48%, rgba(0,255,65,0.10), transparent 55%),
+      #020604;
+  }
+
+  #jarvis-overlay {
+    background:
+      radial-gradient(ellipse at 50% 42%, rgba(0,255,65,0.13), transparent 48%),
+      linear-gradient(145deg, rgba(0,24,12,0.97), rgba(0,5,4,0.96));
+    border: 1px solid rgba(0,255,100,0.9);
+    border-radius: 14px;
+    box-shadow:
+      0 0 12px rgba(0,255,65,0.35),
+      0 0 34px rgba(0,255,65,0.22),
+      0 0 75px rgba(0,255,65,0.10),
+      inset 0 0 28px rgba(0,255,65,0.09);
+    isolation: isolate;
+  }
+
+  #jarvis-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(160,255,190,0.9), transparent 22%, rgba(0,255,65,0.65) 52%, transparent 78%, rgba(160,255,190,0.7));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.8;
+  }
+
+  #jarvis-overlay::after {
+    content: "";
+    position: absolute;
+    left: -30%;
+    right: -30%;
+    top: -35%;
+    height: 35%;
+    background: linear-gradient(180deg, transparent, rgba(0,255,110,0.10), transparent);
+    transform: rotate(12deg);
+    animation: hud-sweep 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes hud-sweep {
+    0%, 100% { top: -38%; opacity: 0; }
+    18% { opacity: 0.8; }
+    65% { opacity: 0.45; }
+    82% { top: 110%; opacity: 0; }
+  }
+
+  .ai-title {
+    text-shadow:
+      0 0 5px rgba(0,255,65,1),
+      0 0 14px rgba(0,255,65,0.95),
+      0 0 30px rgba(0,255,65,0.55);
+    animation: title-flicker 4s ease-in-out infinite;
+  }
+
+  @keyframes title-flicker {
+    0%, 94%, 97%, 100% { opacity: 1; }
+    95%, 96% { opacity: 0.82; }
+  }
+
+  .core {
+    filter: drop-shadow(0 0 10px rgba(0,255,65,0.28));
+  }
+
+  .hex-ring {
+    filter: drop-shadow(0 0 5px rgba(0,255,65,0.8));
+  }
+
+  .center-glow {
+    box-shadow:
+      0 0 12px 4px rgba(0,255,65,0.9),
+      0 0 32px 12px rgba(0,255,65,0.45),
+      0 0 55px 20px rgba(0,255,65,0.18);
+  }
+
+  .waveform span {
+    border-radius: 2px 2px 0 0;
+  }
+
+  .corner {
+    filter: drop-shadow(0 0 4px rgba(0,255,65,0.9));
+    animation: corner-pulse 2.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes corner-pulse {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+  }
+
+  .hud-header, .status-text, .sub-text, .credit {
+    text-shadow: 0 0 8px rgba(0,255,65,0.45);
+  }
+
+  @media (max-width: 340px) {
+    #jarvis-overlay {
+      width: min(300px, calc(100vw - 24px));
+    }
+  }
+
+</style>
+
+<script>
+  // Tasker se status text badalne ke liye (JavaScriptlet action se call karo):
+  // document.getElementById('statusText').innerText = '> PROCESSING_';
+  // document.getElementById('statusText').innerText = '> EXECUTING: WHATSAPP_';
+  function setStatus(text) {
+    document.getElementById('statusText').innerText = '> ' + text + '_';
+  }
+</script>
